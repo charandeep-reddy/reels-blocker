@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reels Blocker</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0c0c0d;
+      --surface: #141416;
+      --border: #232328;
+      --text: #f0f0f0;
+      --muted: #666;
+      --accent: #e8ff5a;
+      --accent-dim: #b8cc3e;
+      --red: #ff5a5a;
+      --green: #5affb0;
+    }
+
+    body {
+      width: 300px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    .header {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+
+    .header-text p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* ── Main Toggle ── */
+    .main-toggle {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toggle-label strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .status-text {
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .status-text.on  { color: var(--green); }
+    .status-text.off { color: var(--red); }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 4px;
+      top: 4px;
+      background: var(--muted);
+      border-radius: 50%;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .switch input:checked + .slider {
+      background: color-mix(in srgb, var(--accent) 25%, transparent);
+      border: 1px solid var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+      background: var(--accent);
+    }
+
+    /* ── What's blocked ── */
+    .section {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 10px;
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .block-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .block-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .block-item .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .block-item.disabled .dot {
+      background: var(--muted);
+    }
+
+    .block-item.disabled {
+      opacity: 0.4;
+    }
+
+    /* ── Stats ── */
+    .stats {
+      padding: 14px 20px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .stat {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      font-family: 'DM Mono', monospace;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer span {
+      font-size: 11px;
+      color: var(--border);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .reset-btn {
+      font-size: 11px;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .reset-btn:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    /* ── Animations ── */
+    body { animation: fadeIn 0.15s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🚫</div>
+    <div class="header-text">
+      <h1>Reels Blocker</h1>
+      <p>Instagram focus mode</p>
+    </div>
+  </div>
+
+  <div class="main-toggle">
+    <div class="toggle-label">
+      <strong>Block Reels</strong>
+      <span class="status-text on" id="statusText">● ACTIVE</span>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="toggleSwitch" checked />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="section">
+    <div class="section-title">What's hidden</div>
+    <div class="block-list" id="blockList">
+      <div class="block-item" data-id="nav">
+        <span class="dot"></span>
+        <span>Reels nav link in sidebar</span>
+      </div>
+      <div class="block-item" data-id="feed">
+        <span class="dot"></span>
+        <span>Reel posts in home feed</span>
+      </div>
+      <div class="block-item" data-id="page">
+        <span class="dot"></span>
+        <span>instagram.com/reels/ page</span>
+      </div>
+      <div class="block-item" data-id="explore">
+        <span class="dot"></span>
+        <span>Reels shelf in Explore</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="blockedCount">0</div>
+      <div class="stat-label">Blocked today</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="dayStreak">0</div>
+      <div class="stat-label">Day streak</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>v1.0.0</span>
+    <button class="reset-btn" id="resetBtn">Reset stats</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

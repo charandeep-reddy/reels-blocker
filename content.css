@@ -1,0 +1,62 @@
+/* Reels Blocker - Injected Styles */
+
+/* Overlay for the /reels/ page */
+#__reels-blocker-overlay__ {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #0a0a0a !important;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+}
+
+#__reels-blocker-overlay__ .rb-card {
+  text-align: center;
+  padding: 48px 40px;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 20px;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 0 80px rgba(0,0,0,0.8);
+}
+
+#__reels-blocker-overlay__ .rb-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  display: block;
+  filter: grayscale(1) opacity(0.5);
+}
+
+#__reels-blocker-overlay__ h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 12px;
+  letter-spacing: -0.3px;
+}
+
+#__reels-blocker-overlay__ p {
+  font-size: 14px;
+  color: #888;
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+#__reels-blocker-overlay__ .rb-btn {
+  display: inline-block;
+  padding: 11px 24px;
+  background: #fff;
+  color: #000;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+#__reels-blocker-overlay__ .rb-btn:hover {
+  opacity: 0.85;
+}
